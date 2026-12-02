@@ -6,9 +6,9 @@
 | :--- | :--- | :--- |
 | **Locate & Read** | Opening 5 full files sequentially to guess where a function lives, then re-reading the same lines before editing | One search for the symbol + callers, followed by parallel ranged reads of the exact blocks needed |
 | **Batching & Edits** | Making 4 separate single-file edits across 4 turns, or touching a file twice for two hunks | Combining hunks per file into one pass and dispatching independent file edits in a single turn |
-| **Reuse & Scope** | Rewriting a helper that already exists in `utils/`, adding unrequested config flags, or reformatting untouched functions | Reusing the codebase helper (or stdlib), editing only what the requirement needs, and updating every affected caller |
+| **Reuse & Scope** | Rewriting a helper that already exists in `utils/`, adding unrequested config flags, patching a bug in one caller, or reformatting untouched functions | Checking if extra scope is needed, reusing codebase/stdlib/native features, grepping all callers to fix the root cause once, and marking deliberate shortcuts with `shortcut: <limit>, <when to upgrade>` |
 | **Security Guards** | Dropping `isAdmin` / path-normalization checks or switching parameterized SQL to string interpolation during a refactor | Keeping every trust-boundary check intact and delegating to existing repository validation helpers |
-| **Verification** | Streaming 1,000 lines of passing test output or re-running the full green suite after formatting comments | Running the targeted test with quiet flags against real fixtures, then the wider suite once if needed |
+| **Verification** | Streaming 1,000 lines of passing test output, writing tests for trivial edits, or skipping tests on new non-trivial logic | Leaving 1 concise test/`assert` for non-trivial logic, running the targeted test with quiet flags once, and ending with 1–2 lines on what was skipped/unchecked and any remaining risk |
 
 ## Quiet Test Command Patterns
 
@@ -28,5 +28,6 @@ Before writing the final answer:
 2. Are exact interface, type, and config names preserved?
 3. Did untouched lines and unrelated comments remain unmodified?
 4. Are all trust-boundary, auth, escaping, path-traversal, and bounds checks intact?
-5. Did the narrowest real test/typecheck pass **after** the last edit?
-6. Are you reporting only directly observed file paths, symbols, and command results?
+5. Did new non-trivial logic get 1 concise test or `assert` check, and did the narrowest real test/typecheck pass **after** the last edit?
+6. Did you mark any deliberate ceiling with `shortcut: <limit>, <when to upgrade>` and end the reply with 1–2 lines stating anything skipped/unchecked plus remaining risk?
+7. Are you reporting only directly observed file paths, symbols, and command results?

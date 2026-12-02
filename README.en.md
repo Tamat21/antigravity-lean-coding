@@ -39,8 +39,8 @@ Output token volume and unnecessary edits drop most dramatically; actual percent
 
 1. **Scope & Precedence**: applies only to code implementation, bug fixes, and refactors; never overrides explicit user instructions, UI/accessibility verification, copy rules, or specialized audit workflows.
 2. **Fewer Turns & No Re-Reads**: locate symbols first, read exact line ranges once, batch `>=2` independent operations, consolidate edits per file, and write new files in one pass.
-3. **Reuse First & Minimal Complete Diff**: prefer codebase helpers > stdlib > installed dependencies > new code; avoid speculative wrappers or formatting noise while covering every required caller and edge case.
-4. **Verify Once & Stop**: run the narrowest real test/typecheck once with quiet output keeping failure lines, then run the wider suite once if needed, check requirements against the diff, and stop.
+3. **Reuse First & Minimal Complete Diff**: first check whether extra scope needs to exist, then prefer codebase helpers > stdlib or native platform features > installed dependencies > new code; grep all callers before fixing a bug so the root cause is fixed once, mark deliberate ceilings with `shortcut: <limit>, <when to upgrade>`, and cover every required caller and edge case.
+4. **Verify Once & Stop**: leave 1 concise test or `assert` check for new non-trivial logic (none for trivial edits), run the narrowest real test/typecheck once with quiet output, end code replies with 1–2 lines noting anything skipped/unchecked and remaining risk, and stop.
 5. **Never Cut Security Guards**: preserve trust-boundary validation, auth/ownership checks, parameterized queries/escaping, path-traversal guards, bounds checks, and data-loss error handling.
 
 ## Installation
@@ -83,8 +83,9 @@ Copy `skills/lean-coding-discipline` to `~/.gemini/config/skills/lean-coding-dis
 | [antigravity-lean-coding](https://github.com/Tamat21/antigravity-lean-coding) | Minimal complete diffs + zero re-reads | `−18.6%` cost, `−20.5%` time, `−32.7%` code/test volume |
 | [antigravity-read-guard-lite](https://github.com/Tamat21/antigravity-read-guard-lite) | Silent `PreToolUse` `read_file` cap + context rules | `−5–8%` quota & `~1–1.5h` auto (`−10–15%` with `/compact`) |
 | [antigravity-ast-grep](https://github.com/Tamat21/antigravity-ast-grep) | Tree-sitter `outline`, AST search & batch codemods (no MCP) | `−35–60` turns, `~8–15M` cache & `~16–30m` / 7 days |
+| [antigravity-lean-review](https://github.com/Tamat21/antigravity-lean-review) | On-demand diff review, repo audit (bugs outside diff) & `shortcut:` ledger | `100%` bugs outside diff (vs `78%`), `~5–15m/wk`, zero always-on rule cost |
 
-For the strongest combined savings, install all four skills together: `antigravity-codemode` collapses multi-step loops, `antigravity-lean-coding` cuts redundant reads and verbose edits, `antigravity-read-guard-lite` stops large files from bloating context, and `antigravity-ast-grep` replaces full-directory reads and manual cross-file diffs with a local Tree-sitter CLI.
+For the strongest combined savings, install the full suite: `antigravity-codemode` collapses multi-step loops, `antigravity-lean-coding` cuts redundant reads and rework, `antigravity-read-guard-lite` stops large files from bloating context, `antigravity-ast-grep` replaces full-directory reads and manual cross-file diffs with a local Tree-sitter CLI, and `antigravity-lean-review` runs on-demand quality reviews and repo audits.
 
 ## FAQ
 
@@ -97,6 +98,8 @@ No. It is pure Markdown rules and a skill (`plugin.json`, `rules/AGENTS.md`, `sk
 **Can it interfere with frontend UI or copywriting rules?**
 No. Scope & Precedence explicitly yields to UI/accessibility visual checks, copy guidelines, and specialized investigation workflows.
 
-## License
+## Attribution & License
+
+`v1.1.0` refinements (scope-existence gate, non-trivial logic test rule, `shortcut:` markers, and concise risk footer) draw inspiration from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) v5 (MIT).
 
 [MIT](./LICENSE)

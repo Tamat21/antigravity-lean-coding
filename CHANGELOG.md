@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] - 2026-12-02
+
+### Added
+- Step 0 scope gate ("does it need to exist?") and native platform features in the reuse hierarchy (adapted from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) v5, MIT).
+- Root-cause bug-fix discipline: grep all callers before editing and fix shared code once.
+- Explicit test rule: 1 concise test or `assert` self-check for new non-trivial logic (branches, loops, parsers, money, security, new scripts); none for trivial edits.
+- Deliberate shortcut convention (`shortcut: <limit>, <when to upgrade>`) and mandatory 1–2 line reply footer reporting anything skipped/unchecked and remaining risk.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

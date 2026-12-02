@@ -25,17 +25,19 @@ Apply this workflow to code implementation, bug-fix, and refactor tasks so edits
 
 Follow strict dependency precedence:
 
+0. Does it need to exist? Skip unrequested features, options, and speculative flexibility (keep vague requests to the smallest working core).
 1. Existing codebase helper, base class, or utility
-2. Language standard library
+2. Language standard library or native platform feature (unless the codebase already has a house wrapper)
 3. Already-installed project dependency
 4. New custom code
 
-Do not introduce speculative wrappers, configuration flags, unused abstractions, or new dependencies unless required.
+Do not introduce speculative wrappers, configuration flags, unused abstractions, or new dependencies unless required. Mark any deliberate shortcut that has a known ceiling with `shortcut: <limit>, <when to upgrade>`.
 
 ### 3. Write a Minimal Complete Diff
 
 - Consolidate edits to the same file into one pass, and write each new file once.
 - Never reformat or clean up untouched code outside your task scope.
+- For bug fixes, grep every caller of the function you touch first, then fix the root cause once in shared code rather than patching a single call site.
 - Preserve exact specification, interface, and codebase symbol names.
 - Cover every required caller, variant, and edge case: smallest diff never means smallest behavior.
 
@@ -54,9 +56,10 @@ Reuse existing guard helpers in the repository; when uncertain whether a guard i
 
 ### 5. Verify Once & Stop
 
+- New non-trivial logic (a branch, loop, parser, money, security, or a new script/app) leaves 1 concise test or `assert`-based self-check; trivial edits need none.
 - Run the narrowest relevant check or test against real codebase fixtures and types (avoid simplified stand-ins that hide integration bugs).
 - Run the wider test suite once after the targeted check if cross-module impact is possible.
 - Keep noisy single-command output quiet (`-q`, `| tail -n 30`, or filtering to failures) without hiding the failing assertion or line.
-- Mentally verify every user requirement against your final diff, then stop. Do not re-run already green tests, add unsolicited refactors, or perform extra exploration.
+- Mentally verify every user requirement against your final diff, end code replies with 1–2 lines noting anything skipped/unchecked and any remaining risk, then stop. Do not re-run already green tests, add unsolicited refactors, or perform extra exploration.
 
 For concrete anti-patterns, quiet test commands, and a pre-reply checklist, see [references/checklist-and-examples.md](./references/checklist-and-examples.md).
