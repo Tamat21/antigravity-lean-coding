@@ -1,5 +1,12 @@
 # antigravity-lean-coding
 
+**Русский** | [English](./README.en.md)
+
+[![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Skill%20%26%20Plugin-4285F4?style=flat-square)](https://github.com/Tamat21/antigravity-lean-coding)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![Без зависимостей](https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8-Zero-blue?style=flat-square)](./plugin.json)
+[![Экономия токенов](https://img.shields.io/badge/A%2FB--18.6%25%20%D0%BA%D0%B2%D0%BE%D1%82%D1%8B%20%7C%20--20.5%25%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8-1A7F37?style=flat-square)](#реальные-показатели-экономии)
+
 Плагин и скилл `lean-coding-discipline` для экономии токенов и времени при разработке в Google Antigravity. Сокращает лишние шаги, повторные чтения файлов и раздутые правки при написании кода, исправлении багов и рефакторинге.
 
 ## Зачем нужна дисциплина
@@ -19,7 +26,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/savings-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/savings-light.svg">
-  <img alt="График реальной экономии токенов и времени antigravity-lean-coding" src="./assets/savings-dark.svg" width="100%">
+  <img alt="График экономии токенов и времени antigravity-lean-coding для Google Antigravity (token-saving skill)" src="./assets/savings-dark.svg" width="100%">
 </picture>
 
 Контрольный A/B-замер проведён на `gemini-4-neon-xhigh` на задаче из 4 backend-фич на Python (поиск, скачивание вложений, теги, транзакционный CSV-импорт) с прогоном по 48 скрытым тестам (27 функциональных и 21 на безопасность: SQLi, path traversal, IDOR, валидация CSV). Оба запуска шли с одинаковым набором инструментов и перезапуском Antigravity между прогонами; изоляция подтверждена разницей стартового префикса в `+393` токена (`29 933` → `30 326`).
@@ -44,7 +51,9 @@
 antigravity-lean-coding/
 ├── plugin.json                              # Манифест плагина Antigravity
 ├── LICENSE                                  # Лицензия MIT
-├── README.md                                # Документация и инструкция по установке
+├── README.md                                # Документация и инструкция по установке (RU)
+├── README.en.md                             # Документация на английском (EN)
+├── CHANGELOG.md                             # История версий
 ├── assets/
 │   ├── savings-dark.svg                     # График экономии для тёмной темы GitHub
 │   └── savings-light.svg                    # График экономии для светлой темы GitHub
@@ -128,7 +137,26 @@ git pull
 
 ## Совместимость
 
-Репозиторий состоит только из правил и Markdown-описаний, поэтому не требует сборки, Node.js, Python или сторонних зависимостей. При этом сама дисциплина хорошо сочетается с пакетными инструментами и песочницей `Code Mode` ([antigravity-codemode](https://github.com/Tamat21/antigravity-codemode)), которые позволяют сводить несколько чтений, правок и проверок в один вызов.
+Репозиторий состоит только из правил и Markdown-описаний, поэтому не требует сборки, Node.js, Python или сторонних зависимостей.
+
+## Серия скиллов экономии токенов для Google Antigravity
+
+| Репозиторий | Задача | Подтверждённый эффект |
+| :--- | :--- | :--- |
+| [antigravity-codemode](https://github.com/Tamat21/antigravity-codemode) | QuickJS WASM REPL и ленивый MCP-шлюз | `−24.9%` ходов, `−12.6%` квоты, `~2.7–4.1 ч` за 10 дней |
+| [antigravity-lean-coding](https://github.com/Tamat21/antigravity-lean-coding) | Минимальные полные правки без лишних чтений | `−18.6%` стоимости, `−20.5%` времени, `−32.7%` кода и тестов |
+| [antigravity-read-guard-lite](https://github.com/Tamat21/antigravity-read-guard-lite) | Тихий `PreToolUse`-хук на `read_file` и правила контекста | `−5–8%` квоты и `~1–1.5 ч` авто (`−10–15%` с `/compact`) |
+
+## Частые вопросы (FAQ)
+
+**Не пропустит ли агент крайние случаи и проверки безопасности ради короткого diff?**
+Нет. Правило прямо запрещает урезать поведение и отключать защитные проверки. На контрольном A/B-замере все 48 скрытых тестов (27 функциональных и 21 на безопасность) прошли при сокращении объёма кода и тестов на `32.7%`.
+
+**Нужны ли сторонние пакеты или Node.js для работы плагина?**
+Нет, внутри только Markdown-инструкции и `plugin.json`.
+
+**Не мешает ли правило интерфейсным и текстовым задачам?**
+Нет. Первый принцип ограничивает область действия только задачами на код и уступает явным правилам интерфейса, доступности и редактуры.
 
 ## Лицензия
 

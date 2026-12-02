@@ -2,7 +2,7 @@
   "name": "lean-coding-discipline",
   "displayName": "Lean Coding Discipline",
   "version": "1.0.0",
-  "description": "Token-efficient coding discipline for Antigravity: fewer turns, no redundant re-reads, reuse-first minimal complete diffs, single-pass verification, and intact security guards.",
+  "description": "Token-saving Lean Coding Discipline skill and plugin for Google Antigravity: fewer turns, no redundant re-reads, reuse-first minimal complete diffs, single-pass verification, and intact security guards.",
   "repository": "https://github.com/Tamat21/antigravity-lean-coding",
   "homepage": "https://github.com/Tamat21/antigravity-lean-coding#readme",
   "suggestedPrompts": [
