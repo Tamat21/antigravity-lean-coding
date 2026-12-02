@@ -1,0 +1,13 @@
+{
+  "name": "lean-coding-discipline",
+  "displayName": "Lean Coding Discipline",
+  "version": "1.0.0",
+  "description": "Token-efficient coding discipline for Antigravity: fewer turns, no redundant re-reads, reuse-first minimal complete diffs, single-pass verification, and intact security guards.",
+  "repository": "https://github.com/Tamat21/antigravity-lean-coding",
+  "homepage": "https://github.com/Tamat21/antigravity-lean-coding#readme",
+  "suggestedPrompts": [
+    "Fix this bug with a minimal complete diff and run only the targeted test",
+    "Refactor this module by reusing existing codebase helpers without reformatting untouched code",
+    "Review my planned changes against Lean Coding Discipline and check for missing security guards"
+  ]
+}
