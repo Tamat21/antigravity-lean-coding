@@ -4,6 +4,8 @@
 
 [![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Skill%20%26%20Plugin-4285F4?style=flat-square)](https://github.com/Tamat21/antigravity-lean-coding)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![CI](https://github.com/Tamat21/antigravity-lean-coding/actions/workflows/ci.yml/badge.svg)](https://github.com/Tamat21/antigravity-lean-coding/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Tamat21/antigravity-lean-coding?style=flat-square)](https://github.com/Tamat21/antigravity-lean-coding/releases/latest)
 [![Без зависимостей](https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8-Zero-blue?style=flat-square)](./plugin.json)
 [![Экономия токенов](https://img.shields.io/badge/A%2FB--18.6%25%20%D0%BA%D0%B2%D0%BE%D1%82%D1%8B%20%7C%20--20.5%25%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8-1A7F37?style=flat-square)](#реальные-показатели-экономии)
 

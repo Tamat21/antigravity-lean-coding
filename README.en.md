@@ -4,6 +4,8 @@
 
 [![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-Skill%20%26%20Plugin-4285F4?style=flat-square)](https://github.com/Tamat21/antigravity-lean-coding)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![CI](https://github.com/Tamat21/antigravity-lean-coding/actions/workflows/ci.yml/badge.svg)](https://github.com/Tamat21/antigravity-lean-coding/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Tamat21/antigravity-lean-coding?style=flat-square)](https://github.com/Tamat21/antigravity-lean-coding/releases/latest)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-blue?style=flat-square)](./plugin.json)
 [![Token Savings](https://img.shields.io/badge/A%2FB%20Benchmark--18.6%25%20cost%20%7C%20--20.5%25%20time-1A7F37?style=flat-square)](#real-world-token--time-savings)
 

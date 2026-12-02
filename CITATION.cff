@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use antigravity-lean-coding in benchmarks or workflows, please cite it using this metadata."
+title: "antigravity-lean-coding: Lean Coding Discipline Skill and Plugin for Google Antigravity"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT
+repository-code: https://github.com/Tamat21/antigravity-lean-coding
+authors:
+  - alias: Tamat21
+keywords:
+  - antigravity
+  - google-antigravity
+  - coding-discipline
+  - agent-skills
+  - token-optimization

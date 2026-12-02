@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest, rule, and skill
+        run: |
+          python - <<'PY'
+          import json, os, re
+          allowed = {"name", "displayName", "version", "description", "author", "homepage", "repository", "logo", "suggestedPrompts", "disabled"}
+          pj = json.load(open("plugin.json", encoding="utf-8"))
+          bad = set(pj) - allowed
+          assert not bad, f"Unexpected keys in plugin.json: {bad}"
+          skill = open("skills/lean-coding-discipline/SKILL.md", encoding="utf-8").read()
+          assert re.match(r"^---?
+[sS]*??
+---?
+", skill), "SKILL.md missing frontmatter"
+          assert re.search(r"^name:s*lean-coding-disciplines*$", skill, re.M), "Missing skill name"
+          m = re.search(r"]((./references/[^)]+))", skill)
+          assert m, "Missing relative reference link in SKILL.md"
+          ref = os.path.join("skills/lean-coding-discipline", m.group(1)[2:])
+          assert os.path.isfile(ref), f"Missing reference file: {ref}"
+          rules = open("rules/AGENTS.md", encoding="utf-8").read()
+          assert not re.match(r"^---?
+", rules), "rules/AGENTS.md must not contain YAML frontmatter"
+          assert os.path.getsize("rules/AGENTS.md") < 24000, "rules/AGENTS.md exceeds 24 KB limit"
+          print("Validation OK")
+          PY
