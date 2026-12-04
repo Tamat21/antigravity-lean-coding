@@ -36,6 +36,7 @@ Do not introduce speculative wrappers, configuration flags, unused abstractions,
 ### 3. Write a Minimal Complete Diff
 
 - Consolidate edits to the same file into one pass, and write each new file once.
+- Never overwrite an existing `>80`-line file wholesale via `write_file(Overwrite=true)` — patch with targeted edit or codemod tools instead (except generated/binary assets).
 - Never reformat or clean up untouched code outside your task scope.
 - For bug fixes, grep every caller of the function you touch first, then fix the root cause once in shared code rather than patching a single call site.
 - Preserve exact specification, interface, and codebase symbol names.

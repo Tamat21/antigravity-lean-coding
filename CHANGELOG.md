@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0] - 2026-12-04
+
+### Added
+- Pre-generation patch-first rule (`rules/AGENTS.md` and `SKILL.md`): prohibits wholesale `write_file(Overwrite=true)` rewrites on existing `>80`-line files in favor of targeted patches (`edit_file`, `apply_edits`, `ast-grep`), cutting expensive `output_tokens` before generation without `PreToolUse` retry penalties (`~1.0–1.2%` quota saved in 14-day session simulation).
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
